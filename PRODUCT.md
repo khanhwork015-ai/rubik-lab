@@ -6,11 +6,11 @@ Rubik Lab is a Vietnamese learning experience for people who want to learn and i
 ## Audience and outcome
 Beginners and cubers seeking structured progress need clear learning paths and visual explanations of cube notation, plus approachable timed practice. Give visitors an immediate path to choose a skill level, understand a move, or practice.
 
-## MVP
-- Vietnamese responsive learning landing page.
-- Beginner, intermediate, and advanced path selection.
-- Demonstrations of cube notation.
-- A practice timer and scramble display.
+## Current experience
+- Three learning paths with 7 beginner, 6 intermediate and 4 advanced lessons. Progress is local to the browser.
+- Interactive cube with manual moves, notation entry, inverse setup, playback and scrubbing. Cross and X-Cross have dedicated goal checks. Other drills check for a solved cube.
+- Searchable practice library with 41 F2L, 57 OLL and 21 PLL cases. Hand preference is estimated from move notation.
+- Practice timer with move-based scrambles, a cube net, penalties, personal best, Ao5 and Ao12.
 
-## Later product stages
-Interactive lessons; validated CFOP formula library; accurate, stateful algorithm playback; scramble generation; persistent session history and statistics. These need complete implementations before being described as delivered.
+## Future work
+Uniform random-state scrambles, arbitrary-state solving and cross-device sync remain open.

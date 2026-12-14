@@ -1,24 +1,22 @@
 # Rubik Lab
 
-MVP giao diện học giải Rubik 3x3 theo kế hoạch sản phẩm trong `ke_hoach_phat_trien_nen_tang_hoc_giai_rubik_3x3.md`.
+Ứng dụng học Rubik 3×3 bằng tiếng Việt, chạy trên Vite và JavaScript. Be Vietnam Pro nằm trong `public/fonts` cùng giấy phép OFL.
 
-## Tính năng hiện có
+## Chạy và kiểm tra
 
-- Lộ trình Nhập môn, Trung cấp và Chuyên nghiệp
-- Mô hình Rubik 3D CSS với chuyển động lơ lửng
-- Bảng ký hiệu tương tác R, U, F, R', M2
-- Timer luyện tập hỗ trợ phím Space
-- Sinh scramble mẫu và responsive cho mobile
-
-## Chạy local
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
+npm test
+npm run build
+npm run preview
 ```
 
-Mở URL Vite hiển thị trong terminal.
+Mở địa chỉ Vite hiển thị trong terminal. Bản tĩnh trong thư mục dist dùng đường dẫn từ gốc website.
 
-## Phạm vi MVP
+## Sử dụng
 
-Đây là bản giao diện và tương tác nền đầu tiên. Engine solver Rust/WASM, dữ liệu công thức đầy đủ, tài khoản và đồng bộ cloud là các hạng mục tiếp theo trong kế hoạch sản phẩm.
+- Chọn một trong ba lộ trình. Xem mẫu, tua từng bước hoặc tự xoay. Nút Đánh dấu đã học lưu tiến độ trên trình duyệt.
+- Mở Ký hiệu để xoay tự do hoặc nhập chuỗi như R U R' U'. Trình phát dựng thế ban đầu bằng chuỗi đảo.
+- Thư viện gồm 41 thế F2L, 57 OLL và 21 PLL. Số F2L theo thứ tự luyện riêng. Bộ lọc tay thuận dựa trên số lần dùng R và L, một tay dựa trên nhóm RU hoặc LU.
+- Giữ Space hoặc chạm giữ đồng hồ ít nhất 350 ms, thả để bắt đầu và nhấn lại để dừng. Lịch sử được lưu trên thiết bị. Mã tráo dùng cho luyện tập, chưa theo chuẩn random-state WCA.

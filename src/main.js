@@ -1,72 +1,94 @@
-import './style.css';
+import './style.css'
+import './timer.css'
+import {mountTimer} from './timer.js'
+import {vault} from './vault.js'
+import {paths} from './lessons.js'
+import {solved,apply,scramble} from './cube.js'
+import {viewer} from './view.js'
+import {canvas,player} from './player.js'
 
-const moves = [
-  { notation: 'R', label: 'Right', copy: 'Xoay mặt phải 90° theo chiều kim đồng hồ.' },
-  { notation: 'U', label: 'Up', copy: 'Xoay mặt trên 90° theo chiều kim đồng hồ.' },
-  { notation: 'F', label: 'Front', copy: 'Xoay mặt trước 90° theo chiều kim đồng hồ.' },
-  { notation: "R'", label: 'Right prime', copy: 'Xoay mặt phải ngược chiều kim đồng hồ.' },
-  { notation: 'M2', label: 'Middle two', copy: 'Xoay lớp giữa 180°.' },
-];
-
-const paths = [
-  { id: 'beginner', name: 'Nhập môn', time: '1–3 phút', detail: 'Layer by Layer · 8 công thức', accent: 'lime' },
-  { id: 'intermediate', name: 'Trung cấp', time: '< 45 giây', detail: '2-Look CFOP · 24 công thức', accent: 'blue' },
-  { id: 'pro', name: 'Chuyên nghiệp', time: '< 15 giây', detail: 'Full CFOP · 78+ công thức', accent: 'orange' },
-];
-
-document.querySelector('#app').innerHTML = `
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="Rubik Lab trang chủ"><span class="brand-mark">R</span><span>RUBIK<span class="brand-muted">LAB</span></span></a>
-    <nav aria-label="Điều hướng chính"><a href="#paths">Lộ trình</a><a href="#notation">Ký hiệu</a><a href="#practice">Luyện tập</a></nav>
-    <a class="header-cta" href="#practice">Bắt đầu luyện <span aria-hidden="true">→</span></a>
-  </header>
-  <main id="top">
-    <section class="hero shell">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> HỌC CÓ HỆ THỐNG · XOAY CÓ MỤC ĐÍCH</p>
-        <h1>Giải được.<br><em>Hiểu được.</em><br>Nhanh hơn.</h1>
-        <p class="hero-lede">Lộ trình tương tác cho Rubik 3x3. Từ dấu cộng đầu tiên đến những lượt xoay dưới 15 giây.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#paths">Chọn lộ trình <span>→</span></a><a class="text-link" href="#notation">Xem ký hiệu <span>↘</span></a></div>
-        <div class="hero-proof"><div class="avatars"><span>◉</span><span>✦</span><span>+</span></div><span><strong>Luyện theo nhịp riêng.</strong> Mỗi lần xoay đều có ý nghĩa.</span></div>
-      </div>
-      <div class="hero-visual" aria-label="Mô hình Rubik 3D tương tác">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="cube-stage"><div class="cube cube-hero" id="hero-cube">
-          <div class="cube-face front"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="cube-face right"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="cube-face top"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div></div>
-        <div class="float-label label-moves"><span class="label-number">01</span><span>THINK IN<br>TRIGGERS</span></div>
-        <div class="float-label label-speed"><span class="label-number">02</span><span>BUILD<br>FLOW</span></div>
-        <p class="visual-caption">3D SANDBOX <span></span> KÉO ĐỂ XOAY</p>
-      </div>
-    </section>
-
-    <section class="paths shell" id="paths"><div class="section-heading"><div><p class="eyebrow">LỘ TRÌNH CỦA BẠN</p><h2>Chọn tốc độ<br>muốn đạt tới.</h2></div><p class="section-note">Mỗi cấp độ là một cách nhìn mới về cùng một khối Rubik. Bắt đầu từ nơi bạn đang đứng.</p></div><div class="path-grid" id="path-grid"></div></section>
-
-    <section class="notation-band" id="notation"><div class="shell notation-layout"><div><p class="eyebrow">PHÒNG THÍ NGHIỆM</p><h2>Ký hiệu trở nên<br><em>trực quan.</em></h2><p class="body-copy">Chạm vào một ký hiệu để xem mặt nào chuyển động. Học bằng mắt, ghi nhớ bằng tay.</p><div class="move-list" id="move-list"></div></div><div class="notation-demo"><div class="demo-meta"><span id="move-name">Right</span><span class="live-pill"><span></span> LIVE PREVIEW</span></div><div class="cube-stage cube-stage-small"><div class="cube cube-demo" id="demo-cube"><div class="cube-face front"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube-face right"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube-face top"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="notation-result"><strong id="move-notation">R</strong><span id="move-copy">Xoay mặt phải 90° theo chiều kim đồng hồ.</span></div></div></div></section>
-
-    <section class="practice shell" id="practice"><div class="practice-intro"><p class="eyebrow">LUYỆN TẬP HÔM NAY</p><h2>Đừng chỉ học.<br><em>Hãy xoay.</em></h2><p class="body-copy">Tập trung vào một phiên ngắn. Kết quả của bạn được lưu ngay trên thiết bị.</p></div><div class="timer-panel"><div class="timer-top"><span>SESSION 01</span><span class="timer-status" id="timer-status">SẴN SÀNG</span></div><div class="timer-value" id="timer-value">00:00.00</div><p>Nhấn <kbd>Space</kbd> hoặc nút bên dưới để bắt đầu</p><button class="button button-primary timer-button" id="timer-button">Bắt đầu timer <span>→</span></button><div class="timer-bottom"><span>SCRAMBLE</span><strong id="scramble">R U R' U' F2 L D' B</strong><button class="refresh-button" id="scramble-button" aria-label="Tạo scramble mới">↻</button></div></div></section>
-  </main>
-  <footer class="footer shell"><a class="brand" href="#top"><span class="brand-mark">R</span><span>RUBIK<span class="brand-muted">LAB</span></span></a><span>Học chậm một nhịp. Xoay nhanh hơn.</span><span>© 2026 Rubik Lab</span></footer>
-`;
-
-const pathGrid = document.querySelector('#path-grid');
-pathGrid.innerHTML = paths.map((path, index) => `<button class="path-card ${index === 0 ? 'selected' : ''}" data-path="${path.id}"><span class="path-index">0${index + 1}</span><span class="path-accent ${path.accent}"></span><span class="path-name">${path.name}</span><strong>${path.time}</strong><span class="path-detail">${path.detail}</span><span class="path-arrow">↗</span></button>`).join('');
-pathGrid.querySelectorAll('.path-card').forEach((card) => card.addEventListener('click', () => { pathGrid.querySelectorAll('.path-card').forEach((item) => item.classList.remove('selected')); card.classList.add('selected'); }));
-
-const moveList = document.querySelector('#move-list');
-moveList.innerHTML = moves.map((move, index) => `<button class="move-button ${index === 0 ? 'active' : ''}" data-notation="${move.notation}" data-label="${move.label}" data-copy="${move.copy}"><span>${move.notation}</span><small>${move.label}</small><b>↗</b></button>`).join('');
-moveList.querySelectorAll('.move-button').forEach((button) => button.addEventListener('click', () => {
-  moveList.querySelectorAll('.move-button').forEach((item) => item.classList.remove('active')); button.classList.add('active');
-  document.querySelector('#move-name').textContent = button.dataset.label; document.querySelector('#move-notation').textContent = button.dataset.notation; document.querySelector('#move-copy').textContent = button.dataset.copy;
-  document.querySelector('#demo-cube').className = `cube cube-demo move-${button.dataset.notation.replace("'", 'prime').replace('2', 'two')}`;
-}));
-
-let timerStarted = false; let timerStart = 0; let interval;
-const timerValue = document.querySelector('#timer-value'); const status = document.querySelector('#timer-status');
-function toggleTimer() { if (!timerStarted) { timerStarted = true; timerStart = performance.now(); status.textContent = 'EN COURS'; status.classList.add('running'); document.querySelector('#timer-button').innerHTML = 'Dừng timer <span>■</span>'; interval = setInterval(() => { const elapsed = performance.now() - timerStart; timerValue.textContent = `${String(Math.floor(elapsed / 60000)).padStart(2, '0')}:${String(Math.floor((elapsed % 60000) / 1000)).padStart(2, '0')}.${String(Math.floor(elapsed % 1000)).padStart(3, '0').slice(0, 2)}`; }, 30); } else { timerStarted = false; clearInterval(interval); status.textContent = 'ĐÃ LƯU'; status.classList.remove('running'); document.querySelector('#timer-button').innerHTML = 'Luyện lại <span>↻</span>'; } }
-document.querySelector('#timer-button').addEventListener('click', toggleTimer); window.addEventListener('keydown', (event) => { if (event.code === 'Space' && !event.repeat && !event.target.matches('button, a, input')) { event.preventDefault(); toggleTimer(); } });
-const scrambles = ['R U R\' U\' F2 L D\' B', 'F R2 U\' L B2 D F\' U2', 'L2 U F\' R2 D B\' U L']; let scrambleIndex = 0; document.querySelector('#scramble-button').addEventListener('click', () => { scrambleIndex = (scrambleIndex + 1) % scrambles.length; document.querySelector('#scramble').textContent = scrambles[scrambleIndex]; });
-
-document.querySelectorAll('.cube-stage').forEach((stage) => { const cube = stage.querySelector('.cube'); let dragging = false; let startX = 0; let startY = 0; let rotateX = -24; let rotateY = -37; stage.addEventListener('pointerdown', (event) => { dragging = true; startX = event.clientX; startY = event.clientY; cube.style.animation = 'none'; stage.setPointerCapture(event.pointerId); }); stage.addEventListener('pointermove', (event) => { if (!dragging) return; rotateY += (event.clientX - startX) * .45; rotateX -= (event.clientY - startY) * .45; startX = event.clientX; startY = event.clientY; cube.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`; }); stage.addEventListener('pointerup', () => { dragging = false; }); });
+const $=s=>document.querySelector(s)
+const icon=d=>`<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
+const arrow=icon('M4 12h16m-7-7 7 7-7 7')
+const watch=icon('M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 5V2m-3 0h6m-3 12 3-5m4-1 2-2')
+const grid=icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')
+const logo='<svg width="37" height="40" viewBox="0 0 36 38" aria-hidden="true"><path fill="#ffda36" d="M18 0 35 9 18 18 1 9Z"/><path fill="#fb5946" d="M0 11 17 20V38L0 28Z"/><path fill="#489aff" d="M36 11 19 20V38L36 28Z"/></svg>'
+const links={top:'Trang chủ',paths:'Lộ trình',vault:'Công thức',notation:'Ký hiệu'}
+$('#app').innerHTML=`<a class="skip" href="#content">Đến nội dung</a><header><div class="shell"><a class="brand" href="#top">${logo}Rubik Lab</a>
+<nav>${Object.entries(links).map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</nav>
+<button id="theme" aria-label="Đổi giao diện sáng tối">${icon('M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4')}</button>
+<a class="btn primary" href="#practice">${watch} Bấm giờ</a></div></header><main id="content" class="shell" tabindex="-1"></main><div role="status" id="notice"></div>`
+const main=$('main')
+$('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()}
+const memory=new Map()
+function read(key){
+  try{return memory.get(key)??localStorage.getItem('rl-'+key)}catch{return memory.get(key)}
+}
+function save(key,value){
+  memory.set(key,value)
+  try{localStorage.setItem('rl-'+key,value)}catch{$('#notice').textContent='Trình duyệt chặn lưu dữ liệu. Tiến độ chỉ giữ trong phiên này.'}
+}
+function theme(light){
+  document.documentElement.classList.toggle('light',light)
+  $('#theme').ariaPressed=String(light)
+  $('meta[name=theme-color]').content=light?'#f6f6f4':'#101114'
+}
+theme(read('theme')==='light')
+$('#theme').onclick=()=>{const light=!document.documentElement.classList.contains('light');theme(light);save('theme',light?'light':'dark')}
+const route=(p,l)=>'#learn/'+p+'/'+l
+const done=(p,l)=>read(route(p,l))==='yes'
+function resume(p){
+  const last=Number(read('lesson-'+p))
+  if(paths[p].lessons[last]&&!done(p,last))return last
+  return Math.max(0,paths[p].lessons.findIndex((_,l)=>!done(p,l)))
+}
+function home(){
+  const p=/^[0-2]$/.test(read('last'))?Number(read('last')):0
+  main.innerHTML=`<section class="hero"><div><div class="kicker"><i></i>HỌC RUBIK 3×3</div>
+  <h1>Giải Rubik<br><em>từng bước.</em></h1>
+  <p>Từ dấu cộng trắng đầu tiên đến giải tốc độ. Xem từng bước xoay trên khối 3D và thực hành ngay trong bài học.</p>
+  <div class="row"><a class="btn primary" href="${route(p,resume(p))}">${read('last')?'Học tiếp':'Bắt đầu học'} ${arrow}</a><a class="btn" href="#vault">${grid} Tra công thức</a></div></div>
+  <div class="art"><div class="orbit"></div>${canvas}<div class="hint">${icon('M2 12h20m-4-4 4 4-4 4M6 8l-4 4 4 4M12 2v20m-4-4 4 4 4-4M8 6l4-4 4 4')} Kéo để xoay</div>
+  <button id="shuffle" aria-label="Tráo khối" title="Tráo khối">${icon('M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3')}</button></div></section>
+  <section id="paths"><h2>Chọn lộ trình</h2><div class="tracks">${paths.map(({name,goal,text,lessons},i)=>{
+    const count=lessons.filter((_,l)=>done(i,l)).length
+    return `<a href="${route(i,resume(i))}"><div class="row"><span class="stairs">${[1,2,3].map(n=>`<i style="height:${5+n*5}px;opacity:${n<=i+1?1:.22}"></i>`).join('')}</span> CẤP 0${i+1} ${arrow}</div><h3>${name}</h3><p>${text}</p><div class="row meta">${watch}${goal}<span>${count?count+' / ':''}${lessons.length} bài học</span></div></a>`
+  }).join('')}</div></section>`
+  const cube=viewer($('canvas'),apply(solved(),"R U F' L2 U'"),true)
+  $('#shuffle').onclick=()=>cube.set(apply(solved(),scramble()))
+}
+function learn(p,l){
+  const {name,lessons}=paths[p]
+  const [title,copy,tip,alg,group]=lessons[l]
+  save('last',String(p))
+  save('lesson-'+p,String(l))
+  main.innerHTML=`<div class="split"><section><a class="back" href="#paths">← Lộ trình</a><div class="kicker">${name} · Bài ${l+1} / ${lessons.length}</div>
+    <h1>${title}</h1><p>${copy}</p><p class="tip">${tip}</p>
+    ${['OLL','PLL','F2L'].includes(group)?`<a class="back" href="#vault/${group}${p===1&&group!=='F2L'?'/basic':''}">Xem công thức ${group} →</a>`:''}
+    <details><summary>Danh sách bài học</summary>${lessons.map(([t],i)=>`<a href="${route(p,i)}">${done(p,i)?'✓':i+1} · ${t}</a>`).join('')}</details>
+    <div class="row"><button id="complete">${done(p,l)?'✓ Đã học':'Đánh dấu đã học'}</button><a class="btn primary" href="${l+1<lessons.length?route(p,l+1):'#paths'}">${l+1<lessons.length?'Bài tiếp':'Lộ trình'} ${arrow}</a></div></section><div class="player"></div></div>`
+  $('#complete').onclick=()=>{save(route(p,l),done(p,l)?'no':'yes');render();$('#complete').focus()}
+  return player($('.player'),alg,group)
+}
+function notation(){
+  main.innerHTML=`<div class="split"><section><div class="kicker">Thực hành 3D</div><h1>Ký hiệu xoay</h1><p>Nhìn thẳng vào mặt cần xoay. R là xoay mặt phải theo chiều kim đồng hồ, R′ là xoay ngược và R2 là xoay nửa vòng.</p>
+  <p><b>R L U D F B</b><br>Phải, trái, trên, dưới, trước và sau.</p><p><b>M E S</b><br>Xoay lớp giữa theo chiều L, D và F tương ứng.</p><p><b>x y z</b><br>Xoay cả khối như R, U và F. Chữ thường như r, u, f chỉ hai lớp liền nhau.</p><p class="tip">Thử nhập R U R′ U′. Trình phát tự dựng thế ban đầu bằng công thức đảo.</p></section><div class="player"></div></div>`
+  return player($('.player'))
+}
+let cleanup
+function render(){
+  cleanup?.();cleanup=null
+  const [page,a,b]=location.hash.slice(1).split('/')
+  document.querySelectorAll('nav a').forEach(link=>link.ariaCurrent=link.hash==='#'+(page==='learn'?'paths':page||'top')?'page':'false')
+  if(page==='learn'&&/^[0-2]$/.test(a)&&/^\d$/.test(b)&&paths[a].lessons[b]) cleanup=learn(+a,+b)
+  else if(page==='practice'){main.innerHTML='';cleanup=mountTimer(main)}
+  else if(page==='notation')cleanup=notation()
+  else if(page==='vault')cleanup=vault(main,a,b)
+  else home()
+  document.title=$('h1').innerText.replaceAll('\n',' ')+' · Rubik Lab'
+  main.focus({preventScroll:true})
+  if(page==='paths')$('#paths').scrollIntoView()
+  else window.scrollTo(0,0)
+}
+window.onhashchange=render
+render()
