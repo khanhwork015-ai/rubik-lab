@@ -1,0 +1,14 @@
+{
+  "name": "rubik-lab",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vite": "^8.4.0"
+  }
+}
