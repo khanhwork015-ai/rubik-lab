@@ -33,7 +33,7 @@ export function vault(main,id,mode){
       <div class="pattern">${diagram(item)}<p>${item.tip}</p></div>
       <p class="tip">Đặt tâm vàng ở trên, xanh lá ở trước. Khối đã ở thế ban đầu. Chọn từng ký hiệu để xem đến bước đó.</p>
       <details><summary>Mã tạo thế từ khối đã giải</summary><code>${inverse(item.alg)}</code></details>
-      <a class="back" href="#notation">Tra ký hiệu xoay →</a></section><div class="player"></div></div>`
+      <div class="row"><a class="btn primary" href="#practice/${item.id}">Luyện bấm giờ</a><a class="back" href="#notation">Tra ký hiệu xoay →</a></div></section><div class="player"></div></div>`
     return player(main.querySelector('.player'),item.alg)
   }
   if(['OLL','PLL','F2L'].includes(id))Object.assign(filters,{group:id,level:mode==='basic'?'basic':'',shape:'',hand:'',query:''})

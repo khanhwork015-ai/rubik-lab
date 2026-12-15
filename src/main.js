@@ -17,7 +17,7 @@ const links={top:'Trang chủ',paths:'Lộ trình',vault:'Công thức',notation
 $('#app').innerHTML=`<a class="skip" href="#content">Đến nội dung</a><header><div class="shell"><a class="brand" href="#top">${logo}Rubik Lab</a>
 <nav>${Object.entries(links).map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</nav>
 <button id="theme" aria-label="Đổi giao diện sáng tối">${icon('M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4')}</button>
-<a class="btn primary" href="#practice">${watch} Bấm giờ</a></div></header><main id="content" class="shell" tabindex="-1"></main><div role="status" id="notice"></div>`
+<a class="btn primary" href="#practice">${watch} Luyện tập</a></div></header><main id="content" class="shell" tabindex="-1"></main><div role="status" id="notice"></div>`
 const main=$('main')
 $('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()}
 const memory=new Map()
@@ -81,7 +81,7 @@ function render(){
   const [page,a,b]=location.hash.slice(1).split('/')
   document.querySelectorAll('nav a').forEach(link=>link.ariaCurrent=link.hash==='#'+(page==='learn'?'paths':page||'top')?'page':'false')
   if(page==='learn'&&/^[0-2]$/.test(a)&&/^\d$/.test(b)&&paths[a].lessons[b]) cleanup=learn(+a,+b)
-  else if(page==='practice'){main.innerHTML='';cleanup=mountTimer(main)}
+  else if(page==='practice'){main.innerHTML='';cleanup=mountTimer(main,a)}
   else if(page==='notation')cleanup=notation()
   else if(page==='vault')cleanup=vault(main,a,b)
   else home()
