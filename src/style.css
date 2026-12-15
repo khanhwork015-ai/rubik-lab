@@ -96,6 +96,7 @@ form,code:not(:empty){display:block;margin-top:14px}
 .results a{padding:18px;display:flex;align-items:center;gap:16px}
 .results svg{width:82px;flex:none}
 .results small{display:block;color:var(--muted)}
+.results code:not(:empty){margin-top:6px;color:var(--mark);font:600 16px/1.5 Consolas,monospace;text-wrap:pretty}
 #notice:not(:empty){padding:12px;background:var(--accent);color:black}
 @media(max-width:960px){
 .tracks,.results{gap:10px}.tracks a{padding:18px}.results{grid-template-columns:1fr 1fr}.hero .btn{padding:10px 14px;font-size:14px}.row{flex-wrap:wrap}.split{gap:3%}.player{padding:14px}

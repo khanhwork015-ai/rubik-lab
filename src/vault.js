@@ -63,7 +63,11 @@ export function vault(main,id,mode){
     for(const key in filters)form.querySelector('[name='+key+']').value=filters[key]
     const results=list.filter(c=>!filters.shape||c.shape===filters.shape)
     main.querySelector('[role=status]').textContent=results.length?results.length+' công thức · Chọn một thế để luyện trên khối 3D.':'Không có kết quả. Thử xóa bộ lọc hoặc đổi từ khóa.'
-    main.querySelector('.results').innerHTML=results.map(c=>`<a href="#vault/${c.id}">${diagram(c)}<div><b>${c.name}</b><small>${c.shape}</small><small>${parse(c.alg).length} bước</small></div></a>`).join('')
+    main.querySelector('.results').innerHTML=results.map(c=>`<a href="#vault/${c.id}">${diagram(c)}<div>
+      <b>${c.name}</b>
+      <small>${c.shape} · ${parse(c.alg).length} bước</small>
+      <code>${c.alg}</code>
+    </div></a>`).join('')
   }
   form.oninput=e=>{filters[e.target.name]=e.target.value;update()}
   form.querySelector('button').onclick=()=>{for(const key in filters)filters[key]='';update()}
